@@ -1,37 +1,26 @@
 import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
-
-// Import all certificate images
-import ac1 from "../../assets/ac1.jpeg";
-import ac2 from "../../assets/ac2.jpeg";
-import ac5 from "../../assets/ac5.jpeg";
-
-import na1 from "../../assets/na1.jpg";
-
-import na3 from "../../assets/na3.jpeg";
-import na5 from "../../assets/na5.jpeg";
+import { FaCertificate } from "react-icons/fa";
 
 function CertificateList() {
   const { type } = useParams(); // 'academic' or 'non-academic'
   const navigate = useNavigate();
 
-  // Certificates data
+  // Certificates data (without images)
   const certificate = {
     academic: [
       {
         title: "Academic Certificate",
-        description: "This certificate represents academic learning and achievement in web development, cloud computing, and competitive problem-solving. Training in Web Development by Hitesh Choudhary strengthened my understanding of modern web technologies and practical development workflows, while AWS for Beginners provided foundational knowledge of cloud services and deployment concepts. Securing 2nd Runner-Up at the Nepal Master Mind national competition reflects strong analytical thinking, consistency, and the ability to perform under competitive pressure.",
-        images: [ac1, ac2, ac5],
+        description:
+          "This certificate represents academic learning and achievement in web development, cloud computing, and competitive problem-solving.",
       },
-     
     ],
     "non-academic": [
       {
-        title: "Non-Academic Certificate ",
-        description: "This certificate highlights essential non-technical skills developed through communication training, leadership, and teamwork. Completing the 21 Days Confident Communication Class by Mannsi Agrawal strengthened my confidence, clarity in expression, and interpersonal communication. Serving as the Secretary of the NCE IT Club enhanced my organizational, coordination, and leadership abilities, while participation in CodeStorm-NCE further improved teamwork, adaptability, and time management skills for professional environments.",
-        images: [na1, na3, na5],
+        title: "Non-Academic Certificate",
+        description:
+          "This certificate highlights essential non-technical skills developed through communication training, leadership, and teamwork.",
       },
-  
     ],
   };
 
@@ -39,7 +28,6 @@ function CertificateList() {
 
   return (
     <div className="min-h-screen px-6 lg:px-32 py-20 bg-slate-50">
-      
       {/* Back Button */}
       <button
         onClick={() => navigate(-1)}
@@ -63,36 +51,17 @@ function CertificateList() {
             <h2 className="text-2xl font-semibold text-slate-800">{cert.title}</h2>
             <p className="text-slate-600 mt-2">{cert.description}</p>
 
-           
-            {/* Images Gallery */}
-<div className="mt-8 space-y-10">
-  {cert.images.map((img, i) => (
-    <div
-      key={i}
-      className="relative group max-w-3xl mx-auto rounded-xl overflow-hidden shadow-xl"
-    >
-      {/* Certificate Image */}
-      <img
-        src={img}
-        alt={`${cert.title} - ${i + 1}`}
-        className="w-full object-contain bg-slate-100"
-      />
-
-      {/* Title Overlay */}
-      <div className="
-        absolute bottom-0 left-0 right-0
-        bg-black/60
-        py-3 px-4
-      ">
-        <p className="text-white text-sm lg:text-base font-medium text-center">
-          {cert.title}
-        </p>
-      </div>
-    </div>
-  ))}
-</div>
-
-
+            {/* Placeholder Images / Icons */}
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[1, 2, 3].map((i) => (
+                <div
+                  key={i}
+                  className="flex items-center justify-center h-48 bg-gray-200 rounded-xl shadow-md"
+                >
+                  <FaCertificate className="text-6xl text-pink-400" />
+                </div>
+              ))}
+            </div>
           </div>
         ))}
       </div>
