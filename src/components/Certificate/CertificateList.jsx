@@ -2,14 +2,14 @@ import React from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 // Import all certificate images
-import ac1 from "../../assets/certificate/ac1.png";
-import ac2 from "../../assets/certificate/ac2.png";
-import ac5 from "../../assets/certificate/ac5.jpeg";
+import ac1 from "../../assets/ac1.jpeg";
+import ac2 from "../../assets/ac2.jpeg";
+import ac5 from "../../assets/ac5.jpeg";
 
-import na1 from "../../assets/certificate/na1.jpg";
+import na1 from "../../assets/na1.jpg";
 
-import na3 from "../../assets/certificate/na3.jpeg";
-import na5 from "../../assets/certificate/na5.jpeg";
+import na3 from "../../assets/na3.jpeg";
+import na5 from "../../assets/na5.jpeg";
 
 function CertificateList() {
   const { type } = useParams(); // 'academic' or 'non-academic'
