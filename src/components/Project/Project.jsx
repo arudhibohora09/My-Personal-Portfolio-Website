@@ -36,12 +36,15 @@ function Project() {
       description:
         "An AI-based project that generates Nepali news headlines using the mBART model, focusing on NLP, multilingual understanding, and abstractive summarization. Enhances news consumption with concise headlines.",
       image: Project3,
-      
     },
   ];
 
   return (
-    <div className="w-full py-8 px-8 lg:px-20 relative">
+    // 🔹 ADD ID HERE (THIS IS THE KEY CHANGE)
+    <section
+      id="projects"
+      className="w-full py-8 px-8 lg:px-20 relative scroll-mt-24"
+    >
       {/* Animated Gradient Top Border */}
       <div className="w-24 h-1 mx-auto mb-10 rounded animate-gradient bg-gradient-to-r from-pink-600 via-pink-100 to-purple-600"></div>
 
@@ -75,14 +78,13 @@ function Project() {
 
             {/* Content */}
             <div className="p-6">
-              {/* Title linking to GitHub */}
               <h2 className="text-xl font-semibold text-blue-900 mb-3">
                 <a
                   href={project.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:underline"
-                  onClick={(e) => e.stopPropagation()} // prevents card click navigating away
+                  onClick={(e) => e.stopPropagation()}
                 >
                   {project.title}
                 </a>
@@ -97,7 +99,7 @@ function Project() {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 

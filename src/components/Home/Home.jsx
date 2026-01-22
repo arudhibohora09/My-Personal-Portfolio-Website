@@ -42,7 +42,11 @@ function Home() {
             </p>
 
          <button
-  onClick={() => navigate("/projects")}
+  onClick={() => 
+    document.getElementById("projects")?.scrollIntoView({
+      behavior: "smooth",
+     })
+  }
   className="mt-8 px-7 py-3 rounded-full bg-gradient-to-r from-pink-500 to-purple-500 text-white font-medium shadow-lg hover:scale-105 transition"
 >
   View My Work
