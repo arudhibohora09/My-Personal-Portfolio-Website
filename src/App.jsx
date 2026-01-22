@@ -22,33 +22,22 @@ function App() {
         <Navbar />
 
         <Routes>
-          {/* HOME */}
+          {/* SINGLE PAGE (HOME) */}
           <Route
             path="/"
             element={
               <>
                 <Home />
-              
-                <Footer />
-              </>
-            }
-          />
-
-          {/* PROJECT LIST PAGE */}
-          <Route
-            path="/projects"
-            element={
-              <>
                 <Project />
-                <Skills />
+                 <Skills />
                 <Certificate />
                 <Contact />
-                <Footer />
+                <Footer /> 
               </>
             }
           />
 
-          {/* PROJECT DETAILS */}
+          {/* PROJECT DETAILS CAN STILL HAVE URL */}
           <Route path="/project/:id" element={<ProjectDetail />} />
 
           {/* CERTIFICATES */}
